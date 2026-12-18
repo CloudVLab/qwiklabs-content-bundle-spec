@@ -39,7 +39,7 @@ prerequisites:
 tags: [sample, life-changing, gcp]
 product_tags: ['bigquery']
 role_tags: ['database admin']
-domain_tags: ['infrastructure', 'data']
+domain_tags: ['portfolio_infrastructure']
 level: 1
 image: gcp-intro-course-image.png
 badge: gcp-intro-course-badge.png
