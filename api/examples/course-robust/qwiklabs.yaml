@@ -53,7 +53,7 @@ prerequisites:
 tags: [sample, life-changing, gcp]
 product_tags: ['app engine', 'kubernetes engine', 'cloud functions', 'cloud datastore', 'cloud sql', 'spanner', 'bigquery']
 role_tags: ['cloud architect', 'developers backend', 'developers frontend', 'database admin']
-domain_tags: ['infrastructure', 'application development', 'data']
+domain_tags: ['portfolio_infrastructure']
 level: 3
 image: gcp-intro-course-image.png
 badge: gcp-intro-course-badge.png

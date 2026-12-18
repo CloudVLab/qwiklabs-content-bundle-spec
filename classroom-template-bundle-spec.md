@@ -72,7 +72,7 @@ external_content_url:
 tags: [sample, life-changing, gcp]
 product_tags: ['compute engine', 'cloud storage']
 role_tags: ['cloud architect', 'developers backend']
-domain_tags: ['infrastructure']
+domain_tags: ['portfolio_infrastructure']
 level: 1
 
 course_surveys:
@@ -137,7 +137,7 @@ external_content_url    |          | dictionary | A locale dictionary of URL's t
 tags                    |          | array      | Array of strings to be used as hints in searching, etc.
 product_tags            |          | array      | Array of strings from the "Products" column in [this sheet](https://docs.google.com/spreadsheets/d/1hUUch85HBRsRJsgRo9VCg0Pn7ZXi21sl6JU7VOr9LP8)
 role_tags               |          | array      | Array of strings from the "Roles" column in [this sheet](https://docs.google.com/spreadsheets/d/1hUUch85HBRsRJsgRo9VCg0Pn7ZXi21sl6JU7VOr9LP8)
-domain_tags             |          | array      | Array of strings from the "Domain" column in [this sheet](https://docs.google.com/spreadsheets/d/1hUUch85HBRsRJsgRo9VCg0Pn7ZXi21sl6JU7VOr9LP8)
+domain_tags             |          | array      | Array of strings from the "Domain" column in [this sheet](https://docs.google.com/spreadsheets/d/1hUUch85HBRsRJsgRo9VCg0Pn7ZXi21sl6JU7VOr9LP8). See [Domain Tags](#domain-tags).
 level                   |          | integer    | Integer between 1 and 4, with 1 being the easiest
 course_surveys          |          | array      | Array of course survey 'library/slugs'
 estimated_duration_days |          | integer    | Estimated time to take the course, in days
@@ -150,6 +150,41 @@ published               |          | boolean    | Classroom can be scheduled
 student_resources       |          | array      | Student-specific instructions. See the [Resource Spec](./resource-spec.md) for full specification.
 instructor_resources    |          | array      | Instructor-specific instructions. See the [Resource Spec](./resource-spec.md) for full specification.
 modules                 |          | array      | See below
+
+### Domain Tags
+
+The `domain_tags` attribute in `qwiklabs.yaml` is an array of strings that
+identifies the content portfolio for reporting and maintenance.
+
+Every `ClassroomTemplate` in the `gcp-ondemand-content`, `gcp-spl-content`, and
+`gcp-training-content` repositories must include **exactly 1** portfolio domain
+tag in `domain_tags` (excluding `BITE` microlearning slugs). Assets in other
+repositories (such as `gcp-partner-enablement`) are **excluded** from portfolio
+tagging and should not include a portfolio domain tag.
+
+Use one of the following valid portfolio domain tags from the "Domain" column in
+the
+[content metadata enums spreadsheet](https://docs.google.com/spreadsheets/d/1hUUch85HBRsRJsgRo9VCg0Pn7ZXi21sl6JU7VOr9LP8):
+
+*   `portfolio_ai`
+*   `portfolio_application_development`
+*   `portfolio_applied_ai`
+*   `portfolio_data_analytics_and_engineering`
+*   `portfolio_databases`
+*   `portfolio_infrastructure`
+*   `portfolio_networking`
+*   `portfolio_security`
+*   `portfolio_workspace`
+
+> **NOTE:** Legacy domain values in the spreadsheet (such as `infrastructure`,
+> `application development`, and `data`) are deprecated. Use only the
+> `portfolio_*` values listed above.
+
+For example:
+
+```yaml
+domain_tags: ['portfolio_infrastructure']
+```
 
 ### Modules
 

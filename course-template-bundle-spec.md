@@ -16,17 +16,25 @@ schema_version: 1
 # CourseTemplate Attributes
 default_locale: en
 
-title: GCP Intro Course
+title:
+  locales:
+    en: GCP Intro Course
 
-description: Get a taste of what GCP has to offer.
+description:
+  locales:
+    en: Get a taste of what GCP has to offer.
 
 # Versions should be considered decorators, and are not used as a source of truth for revision history.
-version: 2
-
+version:
+  locales:
+    en: 2
+    es: 1
 
 auto_upgrade_to_latest_version: false
 
 objectives:
+  locales:
+    en: |
       <p>This course will teach people</p>
       <ul>
         <li>What GCP is</li>
@@ -34,6 +42,8 @@ objectives:
       </ul>
 
 audience:
+  locales:
+    en: |
       <p>This course is intended for people who</p>
       <ul><li>Are new to GCP</li></ul>
 
@@ -46,14 +56,20 @@ course_surveys:
 
 # Resources that will not be surfaced to students, but may be referenced by an instructor
 instructor_resources:
-  - title: How to teach
-    uri: https://www.wikihow.com/Teach
+  - title:
+      locales:
+        en: How to teach
+        es: Como enseñar
+    uri:
+      locales:
+        en: https://www.wikihow.com/Teach
+        es: https://www.wikihow.es/enseñar
 
 skill_ids: [550e8400-e29b-41d4-a716-446655440000, 4ed161b5-0d3c-4f06-8381-5f14678e13da]
 tags: [sample, life-changing, gcp]
 product_tags: ['compute engine', 'cloud storage']
 role_tags: ['cloud architect', 'developers backend']
-domain_tags: ['infrastructure']
+domain_tags: ['portfolio_infrastructure']
 level: 1
 image: gcp-intro-course-image.png
 badge: gcp-intro-course-badge.png
@@ -70,14 +86,24 @@ resources: ...
 
 # The important part of a CourseTemplate which lists all of the activities
 modules:
-  - title: What GCP is?
+  - title:
+      locales:
+        en: What GCP is?
+        es: ¿Qué es GCP?
 
-    description: Explains what is GCP
+    description:
+      locales:
+        en: Explains what is GCP
+        es: Explica qué es GCP
 
     learning_objectives:
+      locales:
+        en:
           - Learn what is GCP
           - Identify what GCP offers
-
+        es:
+          - Más información sobre GCP
+          - Identifica lo que ofrece GCP
 
     steps:
       ...
@@ -109,7 +135,7 @@ skill_ids                          |          | array      | Array of strings re
 tags                               |          | array      | Array of strings to be used as hints in searching, etc
 product_tags                       |          | array      | Array of strings from the "Products" column in [this sheet](https://docs.google.com/spreadsheets/d/1hUUch85HBRsRJsgRo9VCg0Pn7ZXi21sl6JU7VOr9LP8)
 role_tags                          |          | array      | Array of strings from the "Roles" column in [this sheet](https://docs.google.com/spreadsheets/d/1hUUch85HBRsRJsgRo9VCg0Pn7ZXi21sl6JU7VOr9LP8)
-domain_tags                        |          | array      | Array of strings from the "Domain" column in [this sheet](https://docs.google.com/spreadsheets/d/1hUUch85HBRsRJsgRo9VCg0Pn7ZXi21sl6JU7VOr9LP8)
+domain_tags                        |          | array      | Array of strings from the "Domain" column in [this sheet](https://docs.google.com/spreadsheets/d/1hUUch85HBRsRJsgRo9VCg0Pn7ZXi21sl6JU7VOr9LP8). See [Domain Tags](#domain-tags).
 level                              |          | integer    | Integer between 1 and 4, with 1 being the easiest
 image                              |          | string     | Link to an image file to be used as the image for the course
 badge                              |          | string     | Link to an image file to be used as the badge for the course, at least 640px x 640px.
@@ -120,6 +146,41 @@ instructor_resources               |          | array      | Instructor-specific
 resources                          |          | array      | See [below](#resources)
 modules                            | ✓        | array      | See [below](#modules)
 retake_policies                    |          | array      | See [below](#retake-policies)
+
+### Domain Tags
+
+The `domain_tags` attribute in `qwiklabs.yaml` is an array of strings that
+identifies the content portfolio for reporting and maintenance.
+
+Every `CourseTemplate` in the `gcp-ondemand-content`, `gcp-spl-content`, and
+`gcp-training-content` repositories must include **exactly 1** portfolio domain
+tag in `domain_tags` (excluding `BITE` microlearning slugs). Assets in other
+repositories (such as `gcp-partner-enablement`) are **excluded** from portfolio
+tagging and should not include a portfolio domain tag.
+
+Use one of the following valid portfolio domain tags from the "Domain" column in
+the
+[content metadata enums spreadsheet](https://docs.google.com/spreadsheets/d/1hUUch85HBRsRJsgRo9VCg0Pn7ZXi21sl6JU7VOr9LP8):
+
+*   `portfolio_ai`
+*   `portfolio_application_development`
+*   `portfolio_applied_ai`
+*   `portfolio_data_analytics_and_engineering`
+*   `portfolio_databases`
+*   `portfolio_infrastructure`
+*   `portfolio_networking`
+*   `portfolio_security`
+*   `portfolio_workspace`
+
+> **NOTE:** Legacy domain values in the spreadsheet (such as `infrastructure`,
+> `application development`, and `data`) are deprecated. Use only the
+> `portfolio_*` values listed above.
+
+For example:
+
+```yaml
+domain_tags: ['portfolio_infrastructure']
+```
 
 ### Modules
 

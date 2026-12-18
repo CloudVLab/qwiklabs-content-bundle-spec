@@ -10,6 +10,8 @@ tags:
 - sample
 - life-changing
 - gcp
+domain_tags:
+- portfolio_infrastructure
 
 resources:
 - type: file
